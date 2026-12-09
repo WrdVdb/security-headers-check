@@ -1,0 +1,48 @@
+[package]
+name = "security-headers-check"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Analyse the HTTP security headers of a website and grade them (A+ to F)."
+license = "MIT"
+readme = "README.md"
+keywords = ["security", "http", "headers", "csp", "hsts"]
+categories = ["command-line-utilities", "web-programming"]
+
+[[bin]]
+name = "shcheck"
+path = "src/main.rs"
+
+# Stand-alone desktop app (no console window on Windows in release builds).
+[[bin]]
+name = "shcheck-gui"
+path = "src/bin/shcheck-gui.rs"
+required-features = ["gui"]
+
+[features]
+default = ["gui"]
+# Native desktop UI (egui). Build without it: cargo build --no-default-features
+gui = ["dep:eframe", "dep:rfd"]
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+clap = { version = "4", features = ["derive"] }
+colored = "2"
+eframe = { version = "0.37", optional = true }
+futures = "0.3"
+httpdate = "1"
+regex = "1"
+# Trust both the bundled Mozilla roots and the OS certificate store, so local
+# development CAs (mkcert, Laravel Herd/Valet, a company CA) work too.
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "rustls-tls-native-roots", "http2", "charset"] }
+# Native "Save as" dialog for the desktop app.
+rfd = { version = "0.18", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal", "sync"] }
+url = { version = "2", features = ["serde"] }
+
+[profile.release]
+lto = true
+strip = true

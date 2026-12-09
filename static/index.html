@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Headers Check</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Security Headers Check</h1>
+      <p class="sub">Analyse the HTTP security headers of a website — CSP, HSTS, cookies, CORS and more.</p>
+      <form id="scan-form" autocomplete="off">
+        <input id="url" name="url" type="text" placeholder="example.com" required aria-label="URL to scan" spellcheck="false">
+        <button id="scan-btn" type="submit">Scan</button>
+      </form>
+      <details id="auth" class="auth">
+        <summary>Basic authentication</summary>
+        <div class="auth-fields">
+          <input id="auth-user" form="scan-form" type="text" placeholder="Username" aria-label="Username" autocomplete="off" spellcheck="false">
+          <input id="auth-pass" form="scan-form" type="password" placeholder="Password" aria-label="Password" autocomplete="new-password">
+        </div>
+        <p class="hint">Only sent to the host of the scanned URL, and never kept in the page address or on the server.</p>
+      </details>
+      <label class="option">
+        <input id="insecure" form="scan-form" type="checkbox">
+        Accept invalid TLS certificates <span class="hint">(for local and test sites)</span>
+      </label>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </div>
+  </header>
+  <main class="wrap" id="result"></main>
+  <footer class="wrap foot">
+    Grades: A+ ≥ 95 (no failures) · A ≥ 85 · B ≥ 70 · C ≥ 55 · D ≥ 40 · E ≥ 25 · F &lt; 25
+  </footer>
+</body>
+</html>
